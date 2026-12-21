@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f6ef">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Góc ôn thi • Lớp 11</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6ef;color:#162f39;font:16px system-ui,sans-serif}
+main{max-width:540px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+header,button,nav{display:flex;align-items:center;gap:14px}
+header{font-size:14px;font-weight:650;gap:9px}
+header img{width:34px;border-radius:11px}
+h1{font-size:36px;letter-spacing:-1.4px;margin:24px 0 18px}
+h2{font-size:18px;margin:26px 0 14px}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{background:white;border:1px solid #172f3914;border-radius:20px;padding:15px;width:100%;margin:10px 0;text-align:left;font-weight:700;box-shadow:0 3px 5px #19333d04}
+button:active{transform:scale(.98)}
+button:after{content:'›';margin-left:auto;font-size:26px;font-weight:400}
+i{font:28px Georgia;display:grid;place-items:center;width:52px;height:52px;border-radius:16px}
+#math{display:block;position:relative;overflow:hidden;background:#123748;color:white;padding:22px;border:0;border-radius:25px;font-size:30px;letter-spacing:-.6px}
+#math:after{display:none}
+small{display:block;font-size:14px;font-weight:450;letter-spacing:0;margin-top:4px}
+#math b{display:block;color:#98ebd5;font-size:12px;letter-spacing:1.6px;margin-bottom:9px}
+#math span{display:inline-block;margin-top:24px;background:#b1f3ce;color:#103543;border-radius:30px;font-size:15px;padding:11px 19px;letter-spacing:0}
+svg{position:absolute;width:43%;max-width:205px;right:0;top:50%;transform:translateY(-50%)}
+details{font-size:14px;color:#50666a;margin-top:25px;line-height:1.65}
+summary{cursor:pointer;font-weight:600}
+dialog{border:none;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;background:white;color:inherit}
+dialog[open]{display:flex;flex-direction:column}
+nav{padding:calc(6px + env(safe-area-inset-top)) 14px 6px;justify-content:space-between;font-size:14px}
+nav button{width:auto;border:0;padding:10px 0;margin:0;box-shadow:none}
+nav button:after{display:none}
+iframe{border:0;width:100%;flex:1;min-height:0;margin-bottom:env(safe-area-inset-bottom)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:370px){svg{width:36%}#math{padding:16px}}
+@media(display-mode:standalone){details{display:none}}
+</style>
+<main>
+<header><img src="icon.png" alt="">Lớp 11 · Cuối học kỳ 1</header>
+<h1>Góc ôn thi</h1>
+<button id="math" data-page="toan-11-ck1" aria-label="Ôn Toán">
+<svg viewBox="0 0 180 220" fill="none" stroke="#aaf2d4" aria-hidden="true">
+<circle cx="101" cy="110" r="82" stroke-opacity=".23"/>
+<ellipse cx="101" cy="110" rx="97" ry="42" transform="rotate(-38 101 110)" stroke-opacity=".45"/>
+<path d="M90 36 32 137 107 181 157 120Z" fill="#57b6b4" fill-opacity=".27" stroke-width="2"/>
+<path d="M90 36 107 181 157 120Z" fill="#b1f3ce" fill-opacity=".28"/>
+<path d="M90 36 78 102 32 137M78 102 157 120" stroke-dasharray="5 4"/>
+<g fill="#ffdb87" stroke="none"><circle cx="90" cy="36" r="5"/><circle cx="32" cy="137" r="5"/><circle cx="107" cy="181" r="5"/><circle cx="157" cy="120" r="5"/></g>
+</svg>
+<b>8 ĐỀ LUYỆN TẬP</b>Toán<small>Hình học không gian</small><span>Ôn ngay　→</span></button>
+<h2>Các môn khác</h2>
+<button data-page="ly-11-ck1"><i style="background:#e9e6ff;color:#624aad">⚛︎</i>Vật lý</button>
+<button data-page="hoa-11"><i style="background:#ffedd9;color:#994516">H₂</i>Hóa học</button>
+<button data-page="sinh-11-ck1"><i style="background:#def3e6;color:#17604e">☘︎</i>Sinh học</button>
+<details><summary>Thêm vào màn hình chính iPhone</summary>Mở trang này trong Safari, chọn Chia sẻ → Thêm vào MH chính. Bật “Mở dưới dạng ứng dụng web” nếu có, rồi chọn Thêm.</details>
+</main>
+<dialog><nav><button id="back">‹ Các môn</button><a target="_blank" rel="noopener">Mở trang riêng ↗</a></nav></dialog>
+<script>
+const viewer=document.querySelector('dialog');
+document.querySelectorAll('[data-page]').forEach(button=>{
+  button.onclick=()=>{
+    const page=button.dataset.page;
+    const url='https://binhnguyentri2010-lang.github.io/trac-nghiem-'+page+'/';
+    let frame=document.getElementById(page);
+    if(!frame){
+      frame=document.createElement('iframe');
+      frame.title=button.getAttribute('aria-label')||button.textContent;
+      frame.id=page;
+      frame.src=url;
+      viewer.append(frame);
+    }
+    viewer.querySelectorAll('iframe').forEach(item=>item.hidden=item!==frame);
+    viewer.querySelector('a').href=url;
+    viewer.showModal();
+  };
+});
+document.querySelector('#back').onclick=()=>viewer.close();
+</script>
+</html>

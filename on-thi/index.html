@@ -2,13 +2,13 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f6ef">
+<meta name="theme-color" content="#eef6fd">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Cuối học kì I • Lớp 11</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f6ef;color:#162f39;font:16px system-ui,sans-serif}
+body{margin:0;background:#eef6fd;color:#162f39;font:16px system-ui,sans-serif}
 main{max-width:540px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
 header,button,nav{display:flex;align-items:center;gap:14px}
 header{font-size:14px;font-weight:650;gap:9px}
@@ -78,8 +78,51 @@ body:has(dialog[open]){overflow:hidden}
   .grid button:active{transform:scale(.97);transition-duration:.08s}
   body:has(dialog[open]) .grid svg *{animation-play-state:paused}
 }
+
+.sky,.sky::before,.sky::after{position:fixed;inset:0;pointer-events:none}
+.sky{overflow:hidden;z-index:-1;background:#f7faff}
+.sky::before{content:"";position:absolute;inset:-12%;background:
+ radial-gradient(ellipse 45% 35% at 15% 18%,#95f2df,transparent),
+ radial-gradient(ellipse 45% 46% at 87% 23%,#baaaff,transparent),
+ radial-gradient(ellipse 47% 40% at 13% 70%,#ffc6de,transparent),
+ radial-gradient(ellipse 53% 42% at 86% 83%,#92e7fc,transparent)}
+.sky::after{content:"";background:linear-gradient(#38658614 1px,transparent 1px),linear-gradient(90deg,#38658614 1px,transparent 1px);background-size:24px 24px}
+.sky i{position:absolute;width:14px;height:19px;background:#fff;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 37%)}
+.sky i:nth-child(1){left:3%;top:34%}
+.sky i:nth-child(2){right:2%;top:61%}
+.sky i:nth-child(3){left:16%;top:75%;scale:1.6}
+.sky i:nth-child(4){right:19%;top:38%;scale:2}
+main{position:relative}
+.flight{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:39%;max-width:158px;pointer-events:none}
+.grid button{box-shadow:0 5px 13px #18365419}
+details{color:#284553}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes drift{to{transform:translate(6%,4%) scale(1.1)}}
+ @keyframes glide{50%{transform:translate(4px,-5px) rotate(4deg)}}
+ @keyframes trail{to{stroke-dashoffset:-36}}
+ .sky::before{animation:drift 9s ease-in-out infinite alternate}
+ .sky i,.flight .star{animation:sparkle 3.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+ .sky i:nth-child(even){animation-delay:-1.8s}
+ .flight .plane{animation:glide 4.5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+ .flight .trail{animation:trail 5s linear infinite}
+ body:has(dialog[open]) :is(.sky i,.flight g,.flight path){animation-play-state:paused}
+ body:has(dialog[open]) .sky::before{animation-play-state:paused}
+}
 </style>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <main>
+<svg class="flight" viewBox="0 0 160 124" aria-hidden="true" fill="none">
+<path class="trail" d="M5 19C16 50 74 61 62 33S19 80 92 68" stroke="#415684" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="4 5"/>
+<g class="plane" stroke="#203b61" stroke-width="2" stroke-linejoin="round">
+<path fill="#fff" d="M83 47 146 22 128 82 113 62 98 72 100 55Z"/>
+<path fill="#89bdf5" d="M98 72 100 55 146 22 109 59Z"/>
+<path fill="#c1e2ff" d="M109 59 146 22 128 82Z"/>
+<path fill="#516aa2" d="M109 59 113 62 98 72Z"/>
+</g>
+<path class="star" d="M77 8l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#fff8ae" stroke="#865920"/>
+<path d="M91 87l3 10 9 3-9 3-3 10-3-10-9-3 9-3Z" fill="#fff"/>
+<circle cx="145" cy="93" r="3" fill="#7863bc"/>
+</svg>
 <header><img src="icon.png" alt="">Lớp 11</header>
 <h1>Cuối học kì I</h1>
 <div class="grid">

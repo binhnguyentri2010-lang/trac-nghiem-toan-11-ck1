@@ -1,0 +1,80 @@
+/* Trang ngoài "Cuối học kì I": lớp thêm, chỉ có tác dụng khi html[data-them="1"]. Nền kem, chữ xanh, đỏ gạch, chữ ký, số thứ tự lấy nguyên của trang gốc; hình môn là ảnh dò tia dựng ở anh3d/. */
+:root { background: #faf5e7 }
+:root:not([data-them="1"]) .n-anh { display: none }
+[data-them="1"] {
+  .grid svg { display: none }
+  .grid { border-top-width: 4px }
+  .grid button { padding: 12px 158px 12px 0; transition: background-color .3s }
+  .grid button:focus-visible { outline: 3px solid #b62b15; outline-offset: -3px }
+  .grid button:active { transform: none; filter: none }
+  .n-anh { position: absolute; right: 0; top: 0; bottom: 0; width: 144px; overflow: hidden }
+  .n-anh > :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .9s cubic-bezier(.2, .7, .2, 1) }
+  .n-anh canvas { opacity: 0; transition: opacity .22s, transform .9s cubic-bezier(.2, .7, .2, 1) }
+  .n-anh.chay canvas { opacity: 1; transition-duration: .1s, .9s }
+  .n-anh.chay img { opacity: 0; transition: opacity 0s .1s, transform .9s cubic-bezier(.2, .7, .2, 1) }
+  .n-bat .n-anh > :is(img, canvas) { transform: scale(1.045) }
+  .grid b:after { content: ""; width: 26px; height: 11px; background: currentColor; clip-path: polygon(0 45%, 78% 45%, 60% 10%, 66% 0, 100% 50%, 66% 100%, 60% 90%, 78% 55%, 0 55%); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.2, .7, .2, 1) }
+  .grid .n-bat b:after { transform: scaleX(1.6) }
+}
+
+/* iPad dọc: hai cột, ảnh phủ kín bề ngang ô */
+@media (min-width: 680px) {
+  [data-them="1"] {
+    main { --le: clamp(28px, 4.6vw, 72px); max-width: 1560px; min-height: 100dvh; display: flex; flex-direction: column; padding: calc(24px + env(safe-area-inset-top)) var(--le) calc(24px + env(safe-area-inset-bottom)) }
+    #signature { width: clamp(150px, 14vw, 180px) }
+    .issue { font-size: 13px } .issue:after { width: 108px; height: 14px }
+    h1 { font-size: clamp(58px, 9vw, 92px); line-height: 1.05; margin: clamp(14px, 2.4vh, 30px) 0 clamp(16px, 2.4vh, 28px) }
+    .grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr }
+    .grid button { display: grid; grid-template: "anh anh" minmax(150px, 1fr) "so ." auto "ten nut" auto "phu nut" auto / 1fr auto; gap: 2px 12px; justify-items: start; min-height: 0; padding: 0 0 16px; border-bottom: 1px solid }
+    .grid button:nth-child(odd) { border-right: 1px solid; }
+    .n-anh { grid-area: anh; position: relative; right: auto; width: 100%; height: 100% }
+    .grid button:before { grid-area: so; padding: 14px 18px 0; font-size: 13.5px }
+    .grid span:not(.n-anh) { grid-area: ten; padding-left: 18px; font-size: clamp(34px, 4.4vw, 42px) }
+    .grid small { grid-area: phu; padding-left: 18px; font-size: 16px }
+    .grid b { grid-area: nut; align-self: end; padding-right: 20px; font-size: 15.5px }
+    details { margin-top: 16px }
+    #choices { width: 420px }
+  }
+}
+/* laptop và iPad ngang: bốn cột, vừa một màn hình */
+@media (min-width: 960px), (min-width: 800px) and (max-height: 500px) {
+  [data-them="1"] {
+    h1 { font-size: clamp(56px, min(7.4vw, 13vh), 112px); margin-block: auto }
+    .grid { flex: 0 1 calc((min(100vw, 1560px) - 2 * var(--le)) / 4 * 1.45 + 150px); min-height: 0; grid-template-columns: repeat(4, 1fr) }
+    .grid button { grid-template: "anh" minmax(150px, 1fr) "so" auto "ten" auto "phu" auto "nut" auto / 1fr; border-right: 1px solid; padding-bottom: 18px }
+    .grid button:last-child { border-right: 0 }
+    .grid span:not(.n-anh) { font-size: clamp(31px, 2.9vw, 42px) }
+    .grid small { min-height: 1.3em }
+    .grid b { align-self: start; padding: 2px 0 0 18px }
+  }
+}
+/* laptop thấp: tên trang, chữ ký, lớp nằm chung một hàng để hình có chỗ */
+@media (min-width: 960px) and (max-height: 760px) {
+  [data-them="1"] {
+    main { display: grid; grid-template: "ten ky lop" auto "luoi luoi luoi" minmax(0, 1fr) / 1fr auto auto; height: 100dvh; min-height: 520px; column-gap: 34px; padding-block: 18px 20px }
+    main > header { display: contents }
+    h1 { grid-area: ten; margin: 0 0 14px; font-size: clamp(56px, 12vh, 84px); white-space: nowrap }
+    #signature { grid-area: ky; align-self: center }
+    .issue { grid-area: lop; align-self: center }
+    .grid { grid-area: luoi; height: auto; min-height: 0 }
+    details { display: none }
+  }
+}
+@media (min-width: 800px) and (max-height: 500px) { [data-them="1"] .grid { height: auto } [data-them="1"] .grid button { grid-template-rows: 190px } [data-them="1"] .grid small { font-size: 14px; min-height: 2.5em } }
+@media (min-width: 960px) and (hover: hover) { [data-them="1"] details { display: none } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-them="1"] {
+    @keyframes n-ke { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 -1px 0 0) } }
+    @keyframes n-mo { from { clip-path: inset(100% 0 0 0) } to { clip-path: inset(0) } }
+    @keyframes n-lui { from { scale: 1.16 } }
+    @keyframes n-hien { from { opacity: 0 } }
+    main > header { animation: n-hien .5s backwards }
+    h1 { animation: n-ke .8s .1s cubic-bezier(.3, .6, .2, 1) backwards }
+    .grid button { --cho: calc(.25s + var(--i) * .13s); animation: none }
+    .n-anh { animation: n-mo 1s var(--cho) cubic-bezier(.2, .75, .2, 1) backwards }
+    .n-anh > img { animation: n-lui 1.5s var(--cho) cubic-bezier(.2, .7, .2, 1) backwards }
+    .grid button > :not(.n-anh) { animation: n-hien .6s calc(var(--cho) + .35s) backwards }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-them="1"] .n-anh * { transition: none; transform: none !important } }

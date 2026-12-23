@@ -242,6 +242,7 @@
     else if(k==='ENTER'&&(!e.target.closest('a,button')||e.target.closest('.opt,.pair'))){e.preventDefault();$('#mainAction')?.click();}
     else if(!list[at].tf&&/^[A-D1-4]$/.test(k)){e.preventDefault();act('pick-'+(letters[Number(k)-1]||k));}
   });
+  window.TOAN_XEM=()=>page==='quiz'?{qs:list,o:list.map(q=>checked(q)?(correct(q)?'d':complete(q)?'s':'b'):complete(q)?'c':'')}:null;
   window.addEventListener('hashchange',route);
   route();
 })();

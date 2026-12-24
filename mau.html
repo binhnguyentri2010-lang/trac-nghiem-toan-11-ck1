@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#162b42">
+  <title>Câu mẫu Toán học kì II: hình 3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23162b42'/%3E%3Cpath d='M16 5 4 25 21 31 32 20Z M16 5 21 31' stroke='%23dcb174' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./them/mau-toan-de.js?v=5" defer></script>
+  <script src="./hinh.js" defer></script>
+  <script src="./app-mau.js?v=5" defer></script>
+<script defer src="./na-beo.js"></script><script src="./them/loang.js?v=5" data-mon="toan"></script><link rel="stylesheet" href="./them/them.css?v=5"><link rel="stylesheet" href="./them/re.css?v=5"><script defer src="./them/re.js?v=5"></script><script defer src="./them/va.js?v=4"></script><link rel="stylesheet" href="./them/bai.css?v=5"><script defer src="./them/them.js?v=5" data-mon="toan"></script><link rel="stylesheet" href="./them/mau.css?v=5"><script defer src="./them/mau.js?v=5" data-mon="toan"></script><script defer src="./them/mau-toan.js?v=5"></script></head>
+<body data-mau="1"><div class="na-math"><span id="math-owner">Na béo</span></div>
+  <main id="app"><noscript>Hãy bật JavaScript để làm bài trắc nghiệm hình học.</noscript></main>
+  <dialog id="popup" aria-labelledby="dlgTitle"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <template id="blueprint">
+    <svg class="blueprint" viewBox="0 0 400 235" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#9ec8ea" opacity=".19" stroke-width=".7"/></pattern>
+        <linearGradient id="face" x2="0.9" y2="0.6"><stop stop-color="#9bdafd" stop-opacity=".05"/><stop offset="1" stop-color="#8bcfff" stop-opacity=".27"/></linearGradient>
+      </defs>
+      <rect width="400" height="235" fill="url(#grid)"/>
+      <g stroke="#92c6ed" stroke-width=".85" opacity=".38">
+        <ellipse cx="194" cy="154" rx="180" ry="59" transform="rotate(-5 194 154)" stroke-dasharray="3 4"/>
+        <path d="M20 199 371 95M37 114 347 206M169 5 211 231M20 219 5 219M12.5 211V227M373 16H388M380.5 8V24"/>
+        <circle cx="194" cy="135" r="107" stroke-dasharray="2 5"/>
+      </g>
+      <path d="M171 23 60 189 253 210Z" fill="url(#face)"/>
+      <path d="M171 23 253 210 330 107Z" fill="#6497c2" opacity=".1"/>
+      <g stroke="#b4daf8" stroke-width="1.65"><path d="M171 23 60 189 253 210 330 107Z M171 23 253 210"/>
+        <path d="M171 23 137 86 330 107M137 86 60 189M137 86 253 210M60 189 330 107" stroke-dasharray="5 5" stroke-width="1.2"/>
+      </g>
+      <path d="M115.5 106 154 54.5 250.5 65 212 116.5Z" fill="#f7bd65" fill-opacity=".21"/>
+      <g stroke="#f1bc70" stroke-width="2.2"><path d="M115.5 106 212 116.5 250.5 65"/><path d="M115.5 106 154 54.5 250.5 65" stroke-dasharray="4 5" stroke-width="1.5"/></g>
+      <g fill="#f7c988"><circle cx="171" cy="23" r="3.5"/><circle cx="115.5" cy="106" r="3"/><circle cx="212" cy="116.5" r="3"/><circle cx="250.5" cy="65" r="3"/><circle cx="154" cy="54.5" r="3"/><circle cx="195" cy="148" r="3"/></g>
+      <g fill="#deedff" font-family="Times New Roman,serif" font-style="italic" font-size="17"><text x="156" y="20">S</text><text x="124" y="85">A</text><text x="43" y="200">B</text><text x="252" y="228">C</text><text x="337" y="109">D</text><text x="182" y="168">O</text></g>
+    </svg>
+  </template>
+</body>
+</html>
